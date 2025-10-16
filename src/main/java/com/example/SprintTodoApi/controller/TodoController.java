@@ -2,8 +2,6 @@ package com.example.SprintTodoApi.controller;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/todos")
 public class TodoController {
@@ -18,17 +16,17 @@ public class TodoController {
         return "getTodoById: " + id;
     }
 
-    @PutMapping
-    public String updateTodo(@PathVariable String id, @PathVariable String newTodo) {
+    @PutMapping("{id}")
+    public String updateTodo(@PathVariable String id, @RequestBody String newTodo) {
         return "updatedTodo of Id: " + id + " newTodo: " + newTodo;
     }
 
     @PostMapping
-    public String createTodo(@PathVariable String todo) {
+    public String createTodo(@RequestBody String todo) {
         return "createTodo: " + todo;
     }
 
-    @DeleteMapping
+    @DeleteMapping("{id}")
     public String deleteTodo(@PathVariable String id) {
         return "deletedTodo: " + id;
     }
